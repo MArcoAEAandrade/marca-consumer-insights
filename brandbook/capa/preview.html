@@ -1,0 +1,46 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Brandbook do perfil</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--fundo); color:var(--tinta); font-family:var(--font-sans, Inter, system-ui, sans-serif); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .vinho { fill:var(--vinho); }
+  .vermelho { fill:var(--vermelho); }
+  .ambar { fill:var(--ambar); }
+  .sq { rx:var(--radius-0); }
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display, Anton, Impact, sans-serif); font-weight:400; font-size:80px; line-height:.95; color:var(--tinta); }
+  .tag { margin:var(--space-2) 0 0 2px; font-size:14px; line-height:20px; color:var(--tinta-suave); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      vinho 128×232 bled off the top (a raiz) · vermelho 336×232 bled off right and bottom (a cor que as pessoas lembram, o maior bloco) — ≈38% de 960×288
+  arrangement uma laje alta de vinho e um campo de vermelho, separados por um vão de space-4; o disco pousa dentro do vermelho
+  pattern     motivo literal: o disco do avatar (vinho → vermelho → âmbar) em anéis planos concêntricos, radius-full; escolhido porque o disco já é o símbolo da marca
+  scales      lados em múltiplos de space-2; vão space-4; anéis r 96/64/32 (space-8 + space-6, space-8, space-6); cantos radius-0, disco radius-full
+-->
+<rect class="vinho sq" x="0" y="-8" width="128" height="240"/>
+<rect class="vermelho sq" x="144" y="64" width="344" height="232"/>
+<circle class="vinho" cx="312" cy="176" r="96"/>
+<circle class="vermelho" cx="312" cy="176" r="64"/>
+<circle class="ambar" cx="312" cy="176" r="32"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Brandbook<br>do perfil</h1>
+<p class="tag">Esclarecer o elefante na sala: consumo e comportamento, do jeito que a gente vive.</p>
+</div>
+</div>
+</body>
+</html>
