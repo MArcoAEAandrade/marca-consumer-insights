@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de Naming</title>
+<meta name="claude:search" content="Teste de naming para escolher o nome e o @ de um perfil de conteúdo. A pessoa lista candidatos, dá notas de 1 a 5 em critérios como aderência à essência, memorabilidade, fala do público, escrita e disponibilidade do @, e vê um ranking ponderado com o vencedor. Visual escuro em vinho, vermelho e âmbar, como uma matriz de decisão gamificada.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: decisão séria jogada leve, na voz do brandbook (dado com gíria)
+   IDEA: uma matriz de decisão de pesquisa: candidatos × critérios, com pesos
+   PICTURE: o pódio: o ranking ao vivo, com o líder grande no disco da marca
+   COLOUR and TYPE: brasa/vinho/vermelho/âmbar sobre neutro; Anton + Inter
+   LAYOUT: cabeçalho com pódio; abaixo, candidatos, depois cartão de avaliação um nome por vez */
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ef,#0f0607);--card:light-dark(#fff,#1d0b0d);--ink:light-dark(#14090a,#f4ecea);--mute:light-dark(#5f5052,#b9a7a8);--line:light-dark(#ddd3d3,#3a2023);--red:#BC0B27;--wine:#7C0022;--amb:#F7AF4D;--deep:#160607;--hi:light-dark(#fde3b8,#5a3410);--acc:light-dark(#7C0022,#F7AF4D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#f6ecea}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px)}.hero h1 em{font-style:normal;color:var(--amb)}
+.hero p{color:#d8c6c4;max-width:56ch}
+.podium{display:grid;gap:10px}
+.lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.disc{width:clamp(96px,14vw,140px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#F7AF4D 0 25%,#BC0B27 26% 60%,#7C0022 61%);display:grid;place-content:center;font:clamp(32px,5vw,48px)/1 Anton,sans-serif;color:#fff}
+.lead h2{font-size:clamp(30px,4.5vw,52px);overflow-wrap:anywhere}.lead small{color:#d8c6c4;font-size:14px}
+.rk{display:grid;grid-template-columns:2em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.rk i{display:block;height:10px;border-radius:5px;background:#3a1a1c;overflow:hidden}.rk i b{display:block;height:100%;background:var(--red)}
+.rk:first-child i b{background:var(--amb)}.rk span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.save{font-size:13px;color:#b9a7a8;margin-top:12px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div><h1>Teste de naming: <em>o nome que aguenta o bar e o LinkedIn</em></h1>
+  <p>Três passos: liste os candidatos, dê nota de 1 a 5 em cada critério e veja o ranking ponderado. Os critérios saem do seu brandbook. Antes de cravar, faça o teste da vida real no fim da página.</p>
+  <div class="save" id="saveState">Carregando…</div></div>
+  <div class="podium" id="podium"></div>
+</div></header>
+
+<style>
+.sec h2{font-size:clamp(28px,3.5vw,40px);margin-bottom:6px}.sec>.wrap>p{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.cand{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.cand[aria-current=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.cand .nm{font-weight:700;font-size:17px;overflow-wrap:anywhere}.cand .at{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.cand .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--mute)}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--hi);color:var(--ink)}
+.cand button{border:0;background:none;color:var(--mute);min-height:36px;padding:0 6px}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.add input{flex:1 1 200px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font-size:16px;min-height:44px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 20px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<section class="band sec"><div class="wrap">
+  <h2>1. Candidatos</h2>
+  <p>Os seus três já estão aqui. Também incluí algumas sugestões minhas, todas tiradas das suas próprias palavras no diagnóstico ("elefante na sala", "dose", "base material"). Apague as que não te pegarem e adicione as suas.</p>
+  <div class="cands" id="cands"></div>
+  <form class="add" id="addForm"><input id="addName" placeholder="Nome (ex.: Elefante na Sala)" aria-label="Nome"><input id="addAt" placeholder="@ (ex.: @elefantenasala)" aria-label="Arroba"><button class="btn pri">Adicionar</button></form>
+</div></section>
+
+<style>
+.eval{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,36px)}
+.eval h3{font-size:clamp(30px,4vw,46px);overflow-wrap:anywhere}.eval .at{color:var(--mute);margin:4px 0 18px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.crit b{font-weight:700}.crit small{display:block;color:var(--mute);font-size:14px}
+.crit .w{font-size:12px;font-weight:700;color:var(--acc);margin-left:6px}
+.stars{display:flex;gap:6px}
+.stars button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.stars button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--red)}
+.enav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;align-items:center}
+.note{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;font:16px/1.5 Inter,sans-serif;min-height:80px;margin-top:8px}
+@media(max-width:560px){.crit{grid-template-columns:1fr}}
+</style>
+<section class="band sec" style="padding-top:0"><div class="wrap">
+  <h2>2. Avaliação</h2>
+  <p>Um nome por vez. Nota 1 = fraco, 5 = forte. O peso de cada critério vem do que o brandbook mais exige.</p>
+  <div class="eval" id="eval"></div>
+</div></section>
+
+<style>
+.real{background:var(--hi)}
+.real ol{margin:0;padding-left:1.3em;display:grid;gap:10px;max-width:78ch}
+.real li b{font-weight:700}
+</style>
+<section class="band sec real"><div class="wrap">
+  <h2>3. Teste da vida real</h2>
+  <p style="color:var(--ink)">Leve os 2 primeiros do ranking para fora da tela antes de decidir:</p>
+  <ol>
+    <li><b>Teste do bar:</b> fale o nome em voz alta para 3 amigos, sem soletrar. Peça para escreverem o @ no celular. Errou a escrita? Perde ponto em "Escreve de ouvido".</li>
+    <li><b>Teste do recrutador:</b> imagine "fundador do @nome" no seu LinkedIn. Soa como alguém de insights ou como página de meme?</li>
+    <li><b>Teste do público:</b> mande os 2 nomes para 5 pessoas da persona (22 anos, SP, estágio e faculdade) e pergunte só "qual você seguiria?".</li>
+    <li><b>Teste do @:</b> confira no Instagram, no Substack e no TikTok se o @ está livre e marque no critério de disponibilidade.</li>
+    <li><b>Teste do tempo:</b> o nome ainda serve se o perfil crescer para newsletter, podcast ou consultoria?</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const C=[
+ {id:"ess",n:"Aderência à essência",d:"Lembra \"esclarecer o elefante na sala\" ou \"por que fazemos o que fazemos\"?",w:3},
+ {id:"pub",n:"Fala a língua do público",d:"Um jovem negro e periférico de 22 anos diria esse nome sem vergonha?",w:3},
+ {id:"mem",n:"Memorável",d:"Depois de ouvir uma vez, dá para lembrar no dia seguinte?",w:2},
+ {id:"ouv",n:"Escreve de ouvido",d:"Quem só ouviu consegue digitar o @ certo?",w:2},
+ {id:"pro",n:"Sério o bastante",d:"Funciona na bio do LinkedIn e numa proposta para uma marca?",w:2},
+ {id:"esc",n:"Escala",d:"Serve para Instagram, Substack, podcast e consultoria?",w:1},
+ {id:"dif",n:"Diferente dos concorrentes",d:"Não confunde com Brands Decoded nem com perfis de marketing?",w:1}
+];
+const SEED=[
+ {id:"c1",nm:"Codificando Coisas",at:"@codificandocoisas",src:"seu"},
+ {id:"c2",nm:"Assim da Ideia",at:"@assimdasideia",src:"seu"},
+ {id:"c3",nm:"Codinsight",at:"@codinsight",src:"seu"},
+ {id:"c4",nm:"Elefante na Sala",at:"@elefantenasala",src:"sugestão"},
+ {id:"c5",nm:"Base Material",at:"@basematerial",src:"sugestão"},
+ {id:"c6",nm:"Dose de Insight",at:"@dosedeinsight",src:"sugestão"},
+ {id:"c7",nm:"Consumo de Quebrada",at:"@consumodequebrada",src:"sugestão"}
+];
+const MAXW=C.reduce((s,c)=>s+c.w,0)*5;
+let S={cands:SEED.slice(),sc:{},cur:"c1"},db=null,tm=null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{const l=JSON.parse(localStorage.getItem("naming")||"null");if(l&&l.cands)S=l}catch(e){}
+const score=id=>{const s=S.sc[id]||{};let t=0,n=0;C.forEach(c=>{if(s[c.id]){t+=s[c.id]*c.w;n++}});return{p:Math.round(t/MAXW*100),n,free:!!s.free}};
+function podium(){
+  const r=S.cands.map(c=>({c,...score(c.id)})).filter(x=>x.n).sort((a,b)=>b.p-a.p);
+  if(!r.length){$("#podium").innerHTML=`<div class="lead"><div class="disc">?</div><div><h2>Ainda sem líder</h2><small>Avalie o primeiro nome para o pódio acender.</small></div></div>`;return}
+  const t=r[0];
+  $("#podium").innerHTML=`<div class="lead"><div class="disc">${t.p}</div><div><h2>${esc(t.c.nm)}</h2><small>${esc(t.c.at)} · ${t.n}/${C.length} critérios avaliados${t.free?" · @ livre":""}</small></div></div>`+
+   r.slice(0,6).map((x,i)=>`<div class="rk"><span>${i+1}º</span><span><span style="display:block;font-size:14px;overflow-wrap:anywhere">${esc(x.c.nm)}</span><i><b style="width:${x.p}%"></b></i></span><span>${x.p}</span></div>`).join("");
+}
+function cands(){
+  $("#cands").innerHTML=S.cands.map(c=>{const s=score(c.id);return `<div class="cand" aria-current="${S.cur===c.id}"><span class="nm">${esc(c.nm)}</span><span class="at">${esc(c.at||"sem @")}</span>
+   <div class="row"><span class="tag">${esc(c.src)}</span><span>${s.n?s.p+" pts":"não avaliado"}</span><span><button data-ev="${c.id}">Avaliar</button><button data-rm="${c.id}" aria-label="Remover ${esc(c.nm)}">✕</button></span></div></div>`}).join("");
+}
+function evalCard(){
+  const c=S.cands.find(x=>x.id===S.cur)||S.cands[0];
+  if(!c){$("#eval").innerHTML="<p>Adicione um candidato para começar.</p>";return}
+  S.cur=c.id;const s=S.sc[c.id]||{},i=S.cands.indexOf(c);
+  $("#eval").innerHTML=`<h3>${esc(c.nm)}</h3><p class="at">${esc(c.at||"sem @")} · ${i+1} de ${S.cands.length}</p>`+
+   C.map(k=>`<div class="crit"><div><b>${esc(k.n)}</b><span class="w">peso ${k.w}</span><small>${esc(k.d)}</small></div><div class="stars" role="group" aria-label="${esc(k.n)}">${[1,2,3,4,5].map(v=>`<button data-k="${k.id}" data-v="${v}" aria-pressed="${s[k.id]===v}">${v}</button>`).join("")}</div></div>`).join("")+
+   `<div class="crit"><label class="check"><input type="checkbox" id="free" ${s.free?"checked":""}> O @ está livre no Instagram (conferido)</label></div>
+    <textarea class="note" id="note" placeholder="O que você sentiu com esse nome? Reação dos amigos?">${esc(s.note||"")}</textarea>
+    <div class="enav"><button class="btn" id="pv" ${i===0?"disabled":""}>← Anterior</button><button class="btn pri" id="nx">${i===S.cands.length-1?"Ver ranking":"Próximo nome →"}</button></div>`;
+  $("#eval").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const o={...(S.sc[c.id]||{})};o[b.dataset.k]=+b.dataset.v;S.sc[c.id]=o;save();
+    $("#eval").querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("#free").onchange=e=>{S.sc[c.id]={...(S.sc[c.id]||{}),free:e.target.checked};save()};
+  $("#note").oninput=e=>{S.sc[c.id]={...(S.sc[c.id]||{}),note:e.target.value};save(true)};
+  $("#pv").onclick=()=>{S.cur=S.cands[i-1].id;all()};
+  $("#nx").onclick=()=>{if(i<S.cands.length-1){S.cur=S.cands[i+1].id;all();$("#eval").scrollIntoView({behavior:"smooth",block:"start"})}else window.scrollTo({top:0,behavior:"smooth"})};
+}
+function all(){podium();cands();evalCard()}
+function save(quiet){try{localStorage.setItem("naming",JSON.stringify(S))}catch(e){}podium();cands();clearTimeout(tm);tm=setTimeout(push,900)}
+async function push(){if(!db){$("#saveState").textContent="Salvo neste navegador.";return}
+  try{await db.doc("naming/estado").set({cands:S.cands,sc:S.sc,cur:S.cur,em:Date.now()});$("#saveState").textContent="Salvo na nuvem às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+"."}
+  catch(e){$("#saveState").textContent="Não salvou na nuvem agora; ficou neste navegador."}}
+$("#cands").addEventListener("click",e=>{const ev=e.target.closest("[data-ev]"),rm=e.target.closest("[data-rm]");
+  if(ev){S.cur=ev.dataset.ev;all();$("#eval").scrollIntoView({behavior:"smooth",block:"start"})}
+  if(rm){S.cands=S.cands.filter(c=>c.id!==rm.dataset.rm);delete S.sc[rm.dataset.rm];if(S.cur===rm.dataset.rm)S.cur=S.cands[0]?.id;save();evalCard()}});
+$("#addForm").addEventListener("submit",e=>{e.preventDefault();const nm=$("#addName").value.trim();if(!nm)return;let at=$("#addAt").value.trim();if(at&&at[0]!=="@")at="@"+at;
+  const id="c"+Date.now();S.cands.push({id,nm,at,src:"seu"});S.cur=id;$("#addName").value="";$("#addAt").value="";save();evalCard()});
+all();
+(async()=>{const t=setTimeout(()=>{if(!db)$("#saveState").textContent="Salvando neste navegador."},10000);
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}clearTimeout(t);
+  if(!db){$("#saveState").textContent="Salvando neste navegador.";return}
+  try{const snap=await db.doc("naming/estado").get();
+    if(snap.exists){const d=snap.data();S={cands:[...d.cands],sc:{...d.sc},cur:d.cur};try{localStorage.setItem("naming",JSON.stringify(S))}catch(e){}all()}
+    $("#saveState").textContent="Conectado: as notas são salvas na nuvem.";
+  }catch(e){$("#saveState").textContent="Salvando neste navegador."}})();
+}
+</script>
+</body>
+</html>
