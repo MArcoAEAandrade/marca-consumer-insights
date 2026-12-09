@@ -1,4 +1,4 @@
-# Marca: perfil de consumer insights
+ui# Marca: perfil de consumer insights
 
 Projeto de construção da marca do perfil de consumer insights de Marco Andrade (@_marcolaandrade): diagnóstico de marca, brandbook e teste de naming.
 
@@ -18,8 +18,8 @@ As páginas são HTML puro: abra no navegador. Fora do Claude elas salvam as res
 - [x] Posicionamento e referências (Brands Decoded, portfólio de Gabrielle Neves, perfil pessoal)
 - [x] Diagnóstico respondido
 - [x] Brandbook v1 (sem logo)
-- [X] **Teste de naming**: escolher nome e @Codinsight
-- [ ] Logo/assinatura a partir do nome + atualizar a capa do brandbook
+- [X] Teste de naming: escolher nome e @Codinsight
+- [ ] **Logo/assinatura** a partir do nome + atualizar a capa do brandbook
 - [ ] Templates no Canva (capa de carrossel, slide de texto, slide de dado, curadoria, stories, capas de destaque)
 
 
