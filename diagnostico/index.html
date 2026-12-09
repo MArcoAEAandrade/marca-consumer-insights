@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de Marca</title>
+<meta name="claude:search" content="Jogo de perguntas e respostas para diagnosticar e construir uma marca pessoal de conteúdo, organizado em fases baseadas em frameworks clássicos de branding: Golden Circle, Onlyness, Prisma de Kapferer, arquétipos, Brand Key, pirâmide de Keller, tom de voz e declaração de posicionamento. A pessoa responde uma pergunta por vez, ganha pontos e selos por fase e ao final vê um raio-x da marca. Visual escuro em vinho, vermelho e âmbar, parecido com um questionário de pesquisa gamificado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caderno de campo de um pesquisador, jogado como game: direto, provocador, sem jargão
+   IDEA: um questionário de pesquisa (instrumento de coleta) virado jogo de fases
+   PICTURE: o disco-gradiente do avatar do Marco (vinho→âmbar) que se acende conforme as respostas
+   COLOUR and TYPE: fundo quase-preto avermelhado, vermelho #BC0B27, âmbar #F7AF4D; Anton + Inter
+   LAYOUT: faixa-cabeçalho com disco e fases; abaixo, um cartão de pergunta por vez + trilha de fases */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f4,#0f0607);--card:light-dark(#fff,#1a0b0d);--ink:light-dark(#1b0d0f,#f4ecea);--mute:light-dark(#6d5d5f,#b9a7a8);--line:light-dark(#e6dcdc,#3a2023);--red:#BC0B27;--wine:#7C0022;--amb:#F7AF4D;--deep:#160607;--hi:light-dark(#fde3b8,#4a2a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#f6ecea}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);letter-spacing:.005em}
+.hero h1 em{font-style:normal;color:var(--amb)}
+.hero p{color:#d8c6c4;max-width:58ch;margin:14px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:14px;color:#d8c6c4}
+.stats b{display:block;font:28px/1 Anton,sans-serif;color:#fff}
+.disc{position:relative;aspect-ratio:1;max-width:340px;width:100%;justify-self:center}
+.disc svg{width:100%;height:100%;display:block}
+.disc .pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff}
+.disc .pct b{font:clamp(44px,7vw,72px)/1 Anton,sans-serif}
+.disc .pct span{font-size:14px;color:#ffe9cc}
+.save{font-size:13px;color:#b9a7a8;margin-top:14px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.disc{max-width:220px;grid-row:1}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Diagnóstico de marca: <em>o perfil antes do perfil</em></h1>
+    <p>Nove fases, cada uma baseada num framework clássico de construção de marca. Responda uma pergunta por vez, sem pressa e sem resposta "bonita": vale mais a verdade do que a frase de efeito. No fim sai o raio-x que guia o brandbook e serve de filtro para você não fugir do que quer falar.</p>
+    <div class="stats"><div><b id="sXp">0</b>pontos</div><div><b id="sAns">0/0</b>respondidas</div><div><b id="sBadges">0</b>selos de fase</div><div><b id="sLvl">Observador</b>nível</div></div>
+    <div class="save" id="saveState">Carregando suas respostas…</div>
+  </div>
+  <div class="disc" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F7AF4D"/><stop offset=".55" stop-color="#BC0B27"/><stop offset="1" stop-color="#7C0022"/></radialGradient></defs>
+      <circle cx="100" cy="100" r="94" fill="none" stroke="#3a1a1c" stroke-width="6"/>
+      <circle id="ring" cx="100" cy="100" r="94" fill="none" stroke="#F7AF4D" stroke-width="6" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="590.6" stroke-dashoffset="590.6" style="transition:stroke-dashoffset .6s"/>
+      <circle id="core" cx="100" cy="100" r="82" fill="url(#g)" opacity=".25" style="transition:opacity .6s"/>
+    </svg>
+    <div class="pct"><b id="pct">0%</b><span>da marca diagnosticada</span></div>
+  </div>
+</div></header>
+
+<style>
+.game{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.phases{list-style:none;margin:0;padding:0;display:grid;gap:6px;position:sticky;top:16px}
+.phases button{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;min-height:44px}
+.phases button[aria-current=true]{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.phases .n{font:18px/1 Anton,sans-serif;color:var(--red);width:22px}
+.phases .t{font-weight:600;font-size:14px;line-height:1.25}
+.phases .t small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.phases .c{font-size:13px;color:var(--mute);white-space:nowrap}
+.phases .done .c{color:var(--wine);font-weight:700}
+:root[data-theme=dark] .phases .done .c{color:var(--amb)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .phases .done .c{color:var(--amb)}}
+@media(max-width:860px){.game{grid-template-columns:1fr}.phases{position:static;display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x mandatory}.phases li{flex:none;width:210px;scroll-snap-align:start}}
+</style>
+<main class="band"><div class="wrap game">
+  <ol class="phases" id="phases"></ol>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.5vw,40px)}
+.fw{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px;color:var(--mute)}
+.fw b{color:var(--red);font-weight:700}
+.fwintro{margin:10px 0 18px;color:var(--mute);font-size:15px;max-width:70ch}
+.q{font-size:clamp(26px,3.4vw,38px);margin:6px 0 12px}
+.hint{background:var(--hi);border-radius:10px;padding:12px 14px;font-size:15px;margin:0 0 18px;max-width:72ch}
+.hint b{font-weight:700}
+textarea,input[type=text]{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{min-height:150px;resize:vertical}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;text-align:left;min-height:44px}
+.opt strong{display:block;font-weight:600}
+.opt span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.opt[aria-pressed=true] span{color:#ffe0dc}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt{border-radius:999px;padding:10px 16px}
+.sl{display:grid;gap:22px}
+.sl label{display:grid;grid-template-columns:8em minmax(0,1fr) 8em;gap:12px;align-items:center;font-size:15px;font-weight:600}
+.sl label span:last-child{text-align:right}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+@media(max-width:520px){.sl label{grid-template-columns:1fr 1fr}.sl input{grid-column:1/-1;grid-row:2}}
+.fill{font-size:clamp(18px,2.2vw,22px);line-height:2.3}
+.fill input{display:inline-block;width:auto;min-width:12ch;max-width:100%;padding:4px 10px;font-size:17px;border-width:0 0 2px;border-radius:6px 6px 0 0;border-color:var(--red)}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:11px 20px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.counter{font-size:14px;color:var(--mute)}
+.toast{font-size:14px;color:var(--wine);font-weight:600;min-height:1.4em}
+:root[data-theme=dark] .toast{color:var(--amb)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .toast{color:var(--amb)}}
+</style>
+  <section class="card" id="stage" aria-live="polite"></section>
+</div></main>
+
+<style>
+.xray{background:var(--deep);color:#f6ecea}
+.xray h2{font-size:clamp(32px,4.5vw,52px)}
+.xray .lead{color:#d8c6c4;max-width:65ch}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+.xc{border:1px solid #3a1a1c;border-radius:14px;padding:18px;background:#1d0b0d}
+.xc h3{font-size:22px;color:var(--amb);margin-bottom:8px}
+.xc p{margin:0 0 6px;white-space:pre-wrap;color:#efe2e0}
+.xc .empty{color:#8f7b7c;font-style:italic}
+.xc.big{grid-column:1/-1;background:linear-gradient(120deg,#7C0022,#BC0B27 60%,#c9541f)}
+.xc.big h3{color:#fff}
+.xc.big p{font-size:clamp(18px,2.2vw,22px);color:#fff}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:#3a1a1c;position:relative}
+.bar i b{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--amb);transform:translateX(-50%)}
+.bar span:last-child{text-align:right}
+.xact{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.xact .btn{background:transparent;color:#fff;border-color:#6b3a3d}
+.xact .btn.pri{background:var(--amb);border-color:var(--amb);color:#1b0d0f}
+</style>
+<section class="band xray" id="raiox"><div class="wrap">
+  <h2>Raio-X da marca</h2>
+  <p class="lead">Se monta sozinho a partir das suas respostas. É o resumo que vira a primeira página do brandbook e o filtro de pauta.</p>
+  <div class="xgrid" id="xgrid"></div>
+  <div class="xact"><button class="btn pri" id="copyAll">Copiar todas as respostas</button><button class="btn" id="toTop">Voltar ao jogo</button><span class="toast" id="copyMsg"></span></div>
+</div></section>
+
+<script>
+{
+const F=[
+ {id:"gc",nome:"Golden Circle",autor:"Simon Sinek",intro:"Marcas fortes começam pelo porquê, não pelo que fazem. Se o porquê for claro, o resto se organiza sozinho.",qs:[
+  {id:"gc_why",t:"text",q:"Por que esse perfil precisa existir?",h:"Pense no que te incomoda no jeito que se fala de consumo hoje. <b>Ex.:</b> \"Porque comportamento de consumo é explicado por gente que nunca pisou na periferia nem abriu uma base de dados.\""},
+  {id:"gc_how",t:"text",q:"Como você faz diferente?",h:"Seu método de olhar. <b>Ex.:</b> \"Observo na rua, confirmo no dado e conto como história.\""},
+  {id:"gc_what",t:"text",q:"O que, concretamente, o perfil entrega toda semana?",h:"Formatos, frequência, tipo de post. Seja específico."}]},
+ {id:"on",nome:"Onlyness",autor:"Marty Neumeier, Zag",intro:"Se você não consegue dizer por que é o único, o público também não vai saber. Essa fase força a diferenciação radical.",qs:[
+  {id:"on_only",t:"fill",q:"Complete a frase do \"único\"",h:"Fórmula do Neumeier. Corte tudo que outro perfil também poderia dizer.",parts:["Nosso perfil é o ÚNICO",{k:"cat",p:"categoria"},"que",{k:"dif",p:"o que só você faz"},"para",{k:"pub",p:"quem"},"em",{k:"onde",p:"onde / em que contexto"},"."]},
+  {id:"on_change",t:"text",q:"Depois de 3 meses te seguindo, o que muda na cabeça de quem te acompanha?",h:"A transformação prometida. <b>Ex.:</b> \"Ela passa a ver um anúncio, uma fila ou uma promoção e pergunta: por que as pessoas estão fazendo isso?\""},
+  {id:"on_trend",t:"text",q:"Que mudança no mundo torna esse perfil necessário agora?",h:"A onda que você surfa: IA, Gen Z, crédito, creator economy, periferia como mercado…"}]},
+ {id:"kp",nome:"Prisma de identidade",autor:"Jean-Noël Kapferer",intro:"Seis faces da identidade: duas sobre como a marca aparece, duas sobre o que ela carrega por dentro, duas sobre a relação com quem consome.",qs:[
+  {id:"kp_fis",t:"text",q:"Físico: o que alguém reconhece num post seu antes de ler o nome?",h:"Cor, tipo de foto, tipografia, formato. Lembre do seu feed: P&B documental, acento vermelho-âmbar, fotos de arquivo."},
+  {id:"kp_pers",t:"text",q:"Personalidade: se o perfil fosse uma pessoa, como ela seria?",h:"Três adjetivos e um comportamento. <b>Ex.:</b> \"curioso, direto, afetivo; é quem repara no preço do pão na padaria.\""},
+  {id:"kp_cult",t:"text",q:"Cultura: que valores e referências sustentam o perfil?",h:"De onde você vem, o que leu, o que defende. Território, família, pesquisa, música, cidade."},
+  {id:"kp_rel",t:"one",q:"Relação: que tipo de vínculo você quer com quem te segue?",h:"Escolha a mais próxima e ajuste depois.",o:[["Guia de campo","te levo para ver o que eu vi"],["Analista de confiança","te explico com prova"],["Amigo que repara","a gente comenta junto"],["Provocador","te tiro do lugar-comum"],["Professor","te ensino o método"]]},
+  {id:"kp_ref",t:"text",q:"Reflexo: descreva o seguidor típico como se fosse uma persona.",h:"Idade, ocupação, onde mora, o que consome de conteúdo, por que te seguiria."},
+  {id:"kp_auto",t:"text",q:"Autoimagem: como o seguidor se sente sobre si mesmo por te acompanhar?",h:"<b>Ex.:</b> \"Mais esperto que a média; alguém que entende o Brasil real.\""}]},
+ {id:"ar",nome:"Arquétipos",autor:"Margaret Mark e Carol Pearson",intro:"Doze personagens universais. Um arquétipo principal dá coerência; um secundário dá tempero.",qs:[
+  {id:"ar_main",t:"one",q:"Qual é o arquétipo principal do perfil?",h:"O que mais se parece com a sua motivação, não com a sua estética.",o:"AR"},
+  {id:"ar_sec",t:"one",q:"E o arquétipo secundário?",h:"O tempero: aparece no tom, não na missão.",o:"AR"},
+  {id:"ar_why",t:"text",q:"Por que essa combinação? Dê um exemplo de post que só ela faria.",h:"Se o exemplo servir para qualquer arquétipo, volte uma casa."}]},
+ {id:"bk",nome:"Brand Key",autor:"Unilever",intro:"A ferramenta de posicionamento usada por grandes marcas de consumo: do ambiente competitivo até a essência.",qs:[
+  {id:"bk_comp",t:"text",q:"Ambiente competitivo: com quem você disputa atenção?",h:"Perfis, newsletters, podcasts. <b>Ex.:</b> Brands Decoded, perfis de marketing, newsletters de tendência."},
+  {id:"bk_ins",t:"text",q:"Insight do público: qual tensão ou verdade ele vive e ninguém resolve?",h:"Escreva na voz dele, entre aspas. <b>Ex.:</b> \"Eu leio sobre marketing mas ninguém fala do consumidor que eu sou.\""},
+  {id:"bk_ben",t:"text",q:"Benefícios: o que ele ganha (funcional) e como se sente (emocional)?",h:"Funcional: repertório, argumento para a reunião. Emocional: ser visto, entender o próprio mundo."},
+  {id:"bk_rtb",t:"text",q:"Razões para acreditar: por que confiar em você?",h:"Provas reais: BV, pesquisa quanti e quali, IC sobre inclusão financeira, SQL e Python, vivência de SP."},
+  {id:"bk_disc",t:"text",q:"Discriminador: a uma coisa que só você tem.",h:"Uma frase. Se precisar de \"e\", ainda são duas coisas."},
+  {id:"bk_ess",t:"text",q:"Essência: a marca em duas a quatro palavras.",h:"<b>Ex.:</b> \"Consumo lido de perto\", \"O porquê da compra\"."}]},
+ {id:"kl",nome:"Pirâmide de valor",autor:"Kevin Lane Keller (CBBE)",intro:"Do ser lembrado até a lealdade: o que precisa acontecer na cabeça do público, degrau por degrau.",qs:[
+  {id:"kl_sal",t:"text",q:"Saliência: quando alguém pensar em ___, deve lembrar de você.",h:"Complete com situações. <b>Ex.:</b> \"quando vir uma tendência de consumo viralizando\"."},
+  {id:"kl_jul",t:"text",q:"Julgamento: o que um recrutador de insights deveria concluir ao ver seu feed?",h:"O perfil também é vitrine profissional. Qual conclusão você quer provocar?"},
+  {id:"kl_sent",t:"many",q:"Sentimentos: o que você quer que as pessoas sintam?",h:"Escolha até 3.",max:3,o:["Curiosidade","Identificação","Surpresa","Orgulho","Inquietação","Diversão","Confiança","Nostalgia","Pertencimento"]},
+  {id:"kl_res",t:"many",q:"Ressonância: que ação provaria que a marca pegou?",h:"Escolha as que mais importam.",o:["Salvar","Compartilhar no direct","Comentar com opinião","Me citar em outro lugar","Mandar pauta","Assinar o Substack","Me chamar para conversa de trabalho"]}]},
+ {id:"tv",nome:"Tom de voz",autor:"Nielsen Norman Group, 4 dimensões",intro:"Mesma voz, tons diferentes por situação. Posicione o perfil em cada régua.",qs:[
+  {id:"tv_sl",t:"sl",q:"Onde a voz do perfil fica em cada régua?",h:"Meio não é resposta: escolha um lado, mesmo que levemente.",o:[["Engraçado","Sério"],["Casual","Formal"],["Irreverente","Respeitoso"],["Entusiasmado","Factual"]]},
+  {id:"tv_yes",t:"text",q:"Palavras e expressões que são a sua cara.",h:"Gírias, bordões, jeito de abrir legenda. Lembre do \"tô sem tempo. Bom dia!\"."},
+  {id:"tv_no",t:"text",q:"Palavras que você nunca usaria.",h:"<b>Ex.:</b> \"disruptivo\", \"mindset\", \"sextou\", jargão de agência."}]},
+ {id:"gr",nome:"Guarda-corpo editorial",autor:"É / Não é + territórios",intro:"Essa é a fase que te impede de fugir do que quer falar. Ela vira o filtro de pauta.",qs:[
+  {id:"gr_ter",t:"many",q:"Territórios: sobre o que o perfil fala?",h:"Escolha de 3 a 5. Menos é mais memorável.",max:5,o:["Dinheiro e crédito","Geração Z","Periferia e consumo","Varejo e rua de SP","Bets e jogos","Marcas e marketing","IA no consumo","Moda e estética","Comida e bebida","Música e cultura","Trabalho e carreira","Métodos de pesquisa"]},
+  {id:"gr_no",t:"text",q:"O que você NÃO vai tocar, mesmo que dê engajamento?",h:"Fofoca, política partidária, motivacional, \"5 dicas de LinkedIn\"…"},
+  {id:"gr_is",t:"text",q:"O perfil É… / O perfil NÃO É…",h:"Três pares. <b>Ex.:</b> É curioso, NÃO É sabe-tudo. É dado, NÃO É planilha."},
+  {id:"gr_test",t:"text",q:"A pergunta-filtro: que pergunta todo post precisa responder com \"sim\"?",h:"<b>Ex.:</b> \"Isso explica por que as pessoas fazem o que fazem?\""}]},
+ {id:"ps",nome:"Posicionamento",autor:"Ries e Trout · Geoffrey Moore",intro:"Tudo o que você respondeu, condensado numa frase. É a primeira linha do brandbook.",qs:[
+  {id:"ps_st",t:"fill",q:"Monte a declaração de posicionamento",h:"Escreva rápido; a gente refina depois.",parts:["Para",{k:"pub",p:"público"},"que",{k:"nec",p:"precisa de / sente que"},",",{k:"nome",p:"nome do perfil"},"é",{k:"cat",p:"categoria"},"que",{k:"ben",p:"benefício principal"},". Diferente de",{k:"alt",p:"alternativa"},", ",{k:"dif",p:"seu diferencial"},"."]},
+  {id:"ps_names",t:"text",q:"Ideias de nome e @ (até 5)",h:"Pode ser seu nome ou nome de mídia. Diga do que gosta em cada um."},
+  {id:"ps_ceo",t:"text",q:"Como o perfil pessoal (@_marcolaandrade) vai apontar para o novo?",h:"Bio, destaque, link. Lembre: \"fundador\" ou \"editor\" pesam mais que \"CEO\" em perfil de conteúdo."}]}
+];
+const AR=[["Sábio","busca a verdade e explica"],["Explorador","descobre o novo e vai a campo"],["Cara comum","fala de igual para igual"],["Fora-da-lei","quebra a regra e provoca"],["Mago","transforma a forma de ver"],["Criador","inventa e dá forma"],["Herói","supera e inspira"],["Cuidador","protege e acolhe"],["Bobo da corte","diverte e alivia"],["Amante","seduz pela estética"],["Governante","organiza e lidera"],["Inocente","é otimista e simples"]];
+F.forEach(f=>f.qs.forEach(q=>{q.f=f;if(q.o==="AR")q.o=AR}));
+const Q=F.flatMap(f=>f.qs);
+const LV=[[0,"Observador"],[25,"Pesquisador"],[50,"Analista"],[75,"Estrategista"],[100,"Dono da marca"]];
+let A={},cur=0,db=null,timers={};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const filled=q=>{const v=A[q.id];if(v==null)return false;if(typeof v==="string")return v.trim().length>0;if(Array.isArray(v))return v.length>0;return Object.values(v).some(x=>String(x).trim())};
+try{A=JSON.parse(localStorage.getItem("brandquiz")||"{}")||{}}catch(e){}
+try{const c=+localStorage.getItem("brandquiz_cur");if(c>=0&&c<Q.length)cur=c}catch(e){}
+
+function stats(){
+  const n=Q.filter(filled).length,p=Math.round(n/Q.length*100);
+  const badges=F.filter(f=>f.qs.every(filled)).length;
+  $("#sXp").textContent=n*10+badges*50;$("#sAns").textContent=n+"/"+Q.length;$("#sBadges").textContent=badges+"/"+F.length;
+  $("#sLvl").textContent=LV.filter(l=>p>=l[0]).pop()[1];
+  $("#pct").textContent=p+"%";$("#ring").style.strokeDashoffset=590.6*(1-p/100);$("#core").style.opacity=.25+.75*p/100;
+}
+function phases(){
+  $("#phases").innerHTML=F.map((f,i)=>{const d=f.qs.filter(filled).length,all=d===f.qs.length;
+    return `<li class="${all?"done":""}"><button data-f="${i}" aria-current="${Q[cur].f===f}"><span class="n">${i+1}</span><span class="t">${esc(f.nome)}<small>${esc(f.autor)}</small></span><span class="c">${all?"selo ✓":d+"/"+f.qs.length}</span></button></li>`}).join("");
+}
+function input(q){
+  const v=A[q.id];
+  if(q.t==="text")return `<textarea id="in" aria-label="${esc(q.q)}" placeholder="Escreva sua resposta…">${esc(v||"")}</textarea>`;
+  if(q.t==="one")return `<div class="opts">${q.o.map(o=>`<button class="opt" data-v="${esc(o[0])}" aria-pressed="${v===o[0]}"><strong>${esc(o[0])}</strong><span>${esc(o[1])}</span></button>`).join("")}</div>`;
+  if(q.t==="many"){const s=v||[];return `<div class="chips">${q.o.map(o=>`<button class="opt" data-m="${esc(o)}" aria-pressed="${s.includes(o)}">${esc(o)}</button>`).join("")}</div>`}
+  if(q.t==="sl"){const s=v||{};return `<div class="sl">${q.o.map((o,i)=>`<label><span>${esc(o[0])}</span><input type="range" min="0" max="100" step="5" data-s="${i}" value="${s[i]??50}" aria-label="${esc(o[0]+" a "+o[1])}"><span>${esc(o[1])}</span></label>`).join("")}</div>`}
+  if(q.t==="fill"){const s=v||{};return `<div class="fill">${q.parts.map(p=>typeof p==="string"?esc(p)+" ":`<input type="text" data-k="${p.k}" placeholder="${esc(p.p)}" value="${esc(s[p.k]||"")}" size="${Math.max(p.p.length,(s[p.k]||"").length)+2}"> `).join("")}</div>`}
+}
+function render(){
+  const q=Q[cur],f=q.f,fi=F.indexOf(f),qi=f.qs.indexOf(q);
+  $("#stage").innerHTML=`<div class="fw"><b>Fase ${fi+1} · ${esc(f.nome)}</b><span>${esc(f.autor)}</span><span>pergunta ${qi+1} de ${f.qs.length}</span></div>
+  ${qi===0?`<p class="fwintro">${esc(f.intro)}</p>`:""}
+  <h2 class="q">${esc(q.q)}</h2><p class="hint">${q.h}</p>${input(q)}
+  <div class="nav"><button class="btn" id="prev" ${cur===0?"disabled":""}>← Anterior</button><span class="toast" id="toast"></span><span class="counter">${cur+1} de ${Q.length}</span><button class="btn pri" id="next">${cur===Q.length-1?"Ver raio-x":"Próxima →"}</button></div>`;
+  bind(q);phases();stats();
+  try{localStorage.setItem("brandquiz_cur",cur)}catch(e){}
+}
+function bind(q){
+  const st=$("#stage");
+  if(q.t==="text")$("#in").addEventListener("input",e=>set(q,e.target.value));
+  if(q.t==="one")st.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{set(q,b.dataset.v);st.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  if(q.t==="many")st.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{let s=[...(A[q.id]||[])];const m=b.dataset.m;
+    if(s.includes(m))s=s.filter(x=>x!==m);else{if(q.max&&s.length>=q.max){toast("Máximo de "+q.max+": tire uma antes.");return}s.push(m)}
+    set(q,s);b.setAttribute("aria-pressed",s.includes(m))});
+  if(q.t==="sl")st.querySelectorAll("[data-s]").forEach(r=>r.oninput=()=>{const s={...(A[q.id]||{})};st.querySelectorAll("[data-s]").forEach(x=>s[x.dataset.s]=+x.value);set(q,s)});
+  if(q.t==="fill")st.querySelectorAll("[data-k]").forEach(i=>i.oninput=()=>{const s={...(A[q.id]||{})};s[i.dataset.k]=i.value;i.size=Math.max(i.placeholder.length,i.value.length)+2;set(q,s)});
+  $("#prev").onclick=()=>go(cur-1);
+  $("#next").onclick=()=>{if(cur===Q.length-1){xray();$("#raiox").scrollIntoView({behavior:"smooth"})}else go(cur+1)};
+}
+function toast(m){const t=$("#toast");if(t)t.textContent=m}
+function go(i){if(i<0||i>=Q.length)return;const pf=Q[cur].f;cur=i;render();if(Q[i].f!==pf&&pf.qs.every(filled))toast("Selo da fase "+pf.nome+" conquistado!");$("#stage").scrollIntoView({block:"nearest",behavior:"smooth"})}
+function set(q,v){
+  A[q.id]=v;try{localStorage.setItem("brandquiz",JSON.stringify(A))}catch(e){}
+  stats();phases();xray();
+  clearTimeout(timers[q.id]);timers[q.id]=setTimeout(()=>push(q),900);
+}
+async function push(q){
+  if(!db){$("#saveState").textContent="Salvo só neste navegador.";return}
+  try{await db.doc("respostas/"+q.id).set({fase:q.f.nome,framework:q.f.autor,pergunta:q.q,valor:A[q.id],ordem:Q.indexOf(q),em:Date.now()});
+    $("#saveState").textContent="Respostas salvas na nuvem às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";}
+  catch(e){$("#saveState").textContent="Não consegui salvar na nuvem agora; ficou guardado neste navegador."}
+}
+function fmt(q){const v=A[q.id];if(!filled(q))return "";
+  if(typeof v==="string")return v;if(Array.isArray(v))return v.join(", ");
+  if(q.t==="sl")return q.o.map((o,i)=>{const x=v[i]??50;return o[0]+" "+(100-x)+"% · "+o[1]+" "+x+"%"}).join("\n");
+  if(q.t==="fill")return q.parts.map(p=>typeof p==="string"?p:(v[p.k]||"["+p.p+"]")).join(" ").replace(/\s+([.,])/g,"$1");
+  return ""}
+function card(t,id,big){const q=Q.find(x=>x.id===id),s=fmt(q);return `<div class="xc${big?" big":""}"><h3>${esc(t)}</h3>${s?`<p>${esc(s)}</p>`:`<p class="empty">Ainda sem resposta.</p>`}</div>`}
+function xray(){
+  const sl=A.tv_sl||{},tv=Q.find(q=>q.id==="tv_sl");
+  $("#xgrid").innerHTML=card("Declaração de posicionamento","ps_st",1)+card("Essência","bk_ess")+card("Por quê","gc_why")+card("O único","on_only")+
+   `<div class="xc"><h3>Arquétipos</h3>${A.ar_main?`<p>${esc(A.ar_main)}${A.ar_sec?" + "+esc(A.ar_sec):""}</p>`:`<p class="empty">Ainda sem resposta.</p>`}</div>`+
+   `<div class="xc"><h3>Tom de voz</h3>${tv.o.map((o,i)=>`<div class="bar"><span>${esc(o[0])}</span><i><b style="left:${+(sl[i]??50)}%"></b></i><span>${esc(o[1])}</span></div>`).join("")}</div>`+
+   card("Territórios","gr_ter")+card("Pergunta-filtro","gr_test")+card("É / Não é","gr_is")+card("Não falo de","gr_no")+card("Insight do público","bk_ins")+card("Discriminador","bk_disc");
+}
+$("#phases").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)go(Q.indexOf(F[+b.dataset.f].qs[0]))});
+$("#toTop").onclick=()=>$("#stage").scrollIntoView({behavior:"smooth"});
+$("#copyAll").onclick=async()=>{const txt=F.map(f=>"## "+f.nome+" ("+f.autor+")\n"+f.qs.map(q=>"- "+q.q+"\n  "+(fmt(q)||"(sem resposta)").replace(/\n/g,"\n  ")).join("\n")).join("\n\n");
+  try{await navigator.clipboard.writeText(txt);$("#copyMsg").textContent="Copiado."}catch(e){$("#copyMsg").textContent="Não deu para copiar aqui; as respostas já ficam salvas."}};
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+render();xray();
+(async()=>{
+  const timer=setTimeout(()=>{if(!db)$("#saveState").textContent="Salvando neste navegador."},10000);
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  if(!db){clearTimeout(timer);$("#saveState").textContent="Salvando neste navegador.";return}
+  try{const snap=await db.collection("respostas").get();clearTimeout(timer);
+    const got=new Set();snap.docs.forEach(d=>{const x=d.data();const id=d.id.split("/").pop();if(x&&x.valor!=null){A[id]=x.valor;got.add(id)}});
+    Q.filter(q=>filled(q)&&!got.has(q.id)).forEach((q,i)=>setTimeout(()=>push(q),i*300));
+    try{localStorage.setItem("brandquiz",JSON.stringify(A))}catch(e){}
+    render();xray();$("#saveState").textContent="Conectado: suas respostas são salvas na nuvem enquanto você escreve.";
+  }catch(e){clearTimeout(timer);$("#saveState").textContent="Salvando neste navegador."}
+})();
+}
+</script>
+</body>
+</html>
