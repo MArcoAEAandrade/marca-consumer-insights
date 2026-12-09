@@ -18,10 +18,10 @@ As páginas são HTML puro: abra no navegador. Fora do Claude elas salvam as res
 - [x] Posicionamento e referências (Brands Decoded, portfólio de Gabrielle Neves, perfil pessoal)
 - [x] Diagnóstico respondido
 - [x] Brandbook v1 (sem logo)
-- [ ] **Teste de naming**: escolher nome e @
+- [X] **Teste de naming**: escolher nome e @Codinsight
 - [ ] Logo/assinatura a partir do nome + atualizar a capa do brandbook
 - [ ] Templates no Canva (capa de carrossel, slide de texto, slide de dado, curadoria, stories, capas de destaque)
-- [ ] Confirmar a grafia de "Miguel ocofurado" nas referências culturais
+
 
 ## Ideias para o futuro
 
